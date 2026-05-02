@@ -1,0 +1,103 @@
+<section class="auth-page">
+  <mat-card class="auth-card">
+    <mat-card-content>
+      <div class="hero-copy">
+        <p class="eyebrow">Secure Access</p>
+        <h1>Sign in to continue</h1>
+        <p class="hero-description">
+          Use your UID to access the submission portal. If this is your first time here, you will
+          be asked to create a password before entering ideas.
+        </p>
+        <div class="hero-tags">
+          <span>Private sessions</span>
+          <span>Protected submissions</span>
+          <span>Personal dashboard</span>
+        </div>
+      </div>
+
+      @if (mode === 'login') {
+        <form [formGroup]="loginForm" (ngSubmit)="submitLogin()" class="auth-form">
+          <mat-form-field appearance="outline">
+            <mat-label>UID</mat-label>
+            <input matInput formControlName="uid" placeholder="Enter your employee UID" />
+            @if (isControlInvalid('login', 'uid')) {
+              <mat-error>{{ getControlError('login', 'uid') }}</mat-error>
+            }
+          </mat-form-field>
+
+          <mat-form-field appearance="outline">
+            <mat-label>Password</mat-label>
+            <input matInput type="password" formControlName="password" placeholder="Enter your password" />
+            @if (isControlInvalid('login', 'password')) {
+              <mat-error>{{ getControlError('login', 'password') }}</mat-error>
+            }
+          </mat-form-field>
+
+          <button
+            mat-flat-button
+            color="primary"
+            type="submit"
+            class="action-button"
+            [disabled]="loginForm.invalid || isSubmitting"
+          >
+            @if (isSubmitting) {
+              <mat-spinner diameter="20"></mat-spinner>
+            } @else {
+              <span>Login</span>
+            }
+          </button>
+        </form>
+      } @else {
+        <form [formGroup]="setupForm" (ngSubmit)="submitPasswordSetup()" class="auth-form">
+          <div class="setup-banner">
+            <h2>Create your password</h2>
+            <p>
+              No password exists yet for this UID. Set one now and we’ll take you directly to the submission form.
+            </p>
+          </div>
+
+          <mat-form-field appearance="outline">
+            <mat-label>UID</mat-label>
+            <input matInput formControlName="uid" readonly />
+            @if (isControlInvalid('setup', 'uid')) {
+              <mat-error>{{ getControlError('setup', 'uid') }}</mat-error>
+            }
+          </mat-form-field>
+
+          <mat-form-field appearance="outline">
+            <mat-label>Create Password</mat-label>
+            <input matInput type="password" formControlName="password" placeholder="Minimum 6 characters" />
+            @if (isControlInvalid('setup', 'password')) {
+              <mat-error>{{ getControlError('setup', 'password') }}</mat-error>
+            }
+          </mat-form-field>
+
+          <mat-form-field appearance="outline">
+            <mat-label>Confirm Password</mat-label>
+            <input matInput type="password" formControlName="confirmPassword" placeholder="Re-enter the password" />
+            @if (isControlInvalid('setup', 'confirmPassword')) {
+              <mat-error>{{ getControlError('setup', 'confirmPassword') }}</mat-error>
+            }
+          </mat-form-field>
+
+          <div class="setup-actions">
+            <button type="button" mat-stroked-button (click)="switchToLogin()">Back to Login</button>
+            <button
+              mat-flat-button
+              color="primary"
+              type="submit"
+              class="action-button"
+              [disabled]="setupForm.invalid || isSubmitting"
+            >
+              @if (isSubmitting) {
+                <mat-spinner diameter="20"></mat-spinner>
+              } @else {
+                <span>Create Password</span>
+              }
+            </button>
+          </div>
+        </form>
+      }
+    </mat-card-content>
+  </mat-card>
+</section>

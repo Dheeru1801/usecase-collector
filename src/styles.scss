@@ -1,1 +1,193 @@
-/* You can add global styles to this file, and also import other style files */
+:root,
+[data-theme='dark'] {
+  --app-font: 'Aptos Display', 'Aptos', 'Segoe UI Variable Display', 'Segoe UI', sans-serif;
+  --body-bg: #07110f;
+  --surface-bg: rgba(10, 22, 19, 0.78);
+  --surface-strong: rgba(11, 28, 22, 0.92);
+  --surface-elevated: rgba(15, 37, 29, 0.88);
+  --surface-soft: rgba(19, 45, 35, 0.6);
+  --surface-border: rgba(109, 255, 197, 0.14);
+  --text-primary: #edf8f2;
+  --text-secondary: #8ca79d;
+  --text-muted: #6f887f;
+  --accent-strong: #1ed28c;
+  --accent-bright: #60ffbe;
+  --accent-soft: rgba(28, 210, 140, 0.12);
+  --toolbar-text: #effff8;
+  --toolbar-muted: rgba(239, 255, 248, 0.7);
+  --toolbar-border: rgba(109, 255, 197, 0.15);
+  --toolbar-bg: linear-gradient(135deg, rgba(8, 17, 16, 0.92) 0%, rgba(10, 28, 22, 0.94) 48%, rgba(7, 43, 29, 0.96) 100%);
+  --chip-bg: rgba(255, 255, 255, 0.04);
+  --chip-border: rgba(109, 255, 197, 0.18);
+  --shadow-color: rgba(0, 0, 0, 0.38);
+  --backdrop-glow:
+    radial-gradient(circle at 12% 18%, rgba(26, 179, 117, 0.22), transparent 28%),
+    radial-gradient(circle at 88% 0%, rgba(5, 133, 104, 0.24), transparent 24%),
+    radial-gradient(circle at 80% 70%, rgba(34, 219, 151, 0.12), transparent 26%);
+  --error-color: #ff7d7d;
+  --mat-sys-primary: #29d695;
+  --mat-sys-on-primary: #06100d;
+  --mat-sys-surface: #10211b;
+  --mat-sys-on-surface: #edf8f2;
+}
+
+[data-theme='light'] {
+  --body-bg: #eef6f0;
+  --surface-bg: rgba(255, 255, 255, 0.82);
+  --surface-strong: rgba(255, 255, 255, 0.96);
+  --surface-elevated: rgba(244, 251, 246, 0.92);
+  --surface-soft: rgba(224, 243, 231, 0.95);
+  --surface-border: rgba(18, 84, 61, 0.1);
+  --text-primary: #11281e;
+  --text-secondary: #50665d;
+  --text-muted: #6c8278;
+  --accent-strong: #0b9f68;
+  --accent-bright: #0e8b5f;
+  --accent-soft: rgba(11, 159, 104, 0.12);
+  --toolbar-text: #11281e;
+  --toolbar-muted: rgba(17, 40, 30, 0.68);
+  --toolbar-border: rgba(18, 84, 61, 0.08);
+  --toolbar-bg: linear-gradient(135deg, rgba(249, 255, 252, 0.92) 0%, rgba(239, 250, 244, 0.96) 48%, rgba(231, 247, 238, 0.98) 100%);
+  --chip-bg: rgba(11, 159, 104, 0.05);
+  --chip-border: rgba(11, 159, 104, 0.14);
+  --shadow-color: rgba(32, 74, 57, 0.14);
+  --backdrop-glow:
+    radial-gradient(circle at 12% 18%, rgba(20, 183, 120, 0.14), transparent 28%),
+    radial-gradient(circle at 88% 0%, rgba(63, 205, 151, 0.16), transparent 24%),
+    radial-gradient(circle at 80% 70%, rgba(17, 138, 93, 0.08), transparent 26%);
+  --error-color: #b3261e;
+  --mat-sys-primary: #0b9f68;
+  --mat-sys-on-primary: #ffffff;
+  --mat-sys-surface: #ffffff;
+  --mat-sys-on-surface: #11281e;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  height: 100%;
+}
+
+html {
+  color-scheme: dark;
+}
+
+html[data-theme='light'] {
+  color-scheme: light;
+}
+
+body {
+  margin: 0;
+  font-family: var(--app-font);
+  color: var(--text-primary);
+  background:
+    var(--backdrop-glow),
+    linear-gradient(180deg, color-mix(in srgb, var(--body-bg) 92%, #000000 8%) 0%, var(--body-bg) 100%);
+  transition:
+    background 260ms ease,
+    color 260ms ease;
+}
+
+button,
+input,
+textarea,
+select {
+  font: inherit;
+}
+
+a {
+  color: inherit;
+}
+
+.mat-mdc-card,
+.mat-expansion-panel,
+.mat-toolbar {
+  transition:
+    background 260ms ease,
+    border-color 260ms ease,
+    box-shadow 260ms ease,
+    color 260ms ease;
+}
+
+.mat-mdc-card {
+  background: var(--surface-bg);
+  border: 1px solid var(--surface-border);
+  box-shadow: 0 24px 60px var(--shadow-color);
+}
+
+.mat-mdc-snack-bar-container {
+  --mdc-snackbar-container-color: color-mix(in srgb, var(--surface-strong) 95%, black 5%);
+  --mdc-snackbar-supporting-text-color: var(--text-primary);
+}
+
+.mat-mdc-form-field {
+  --mdc-filled-text-field-container-color: transparent;
+  --mdc-outlined-text-field-container-color: transparent;
+  --mdc-outlined-text-field-outline-color: color-mix(in srgb, var(--surface-border) 92%, transparent);
+  --mdc-outlined-text-field-hover-outline-color: color-mix(in srgb, var(--accent-strong) 55%, var(--surface-border));
+  --mdc-outlined-text-field-focus-outline-color: var(--accent-strong);
+  --mdc-outlined-text-field-caret-color: var(--accent-strong);
+  --mdc-outlined-text-field-focus-label-text-color: var(--accent-strong);
+  --mdc-outlined-text-field-label-text-color: var(--text-muted);
+  --mdc-outlined-text-field-input-text-color: var(--text-primary);
+  --mdc-outlined-text-field-input-text-placeholder-color: color-mix(in srgb, var(--text-muted) 74%, transparent);
+  --mat-form-field-focus-select-arrow-color: var(--accent-strong);
+  --mat-select-enabled-arrow-color: var(--text-muted);
+}
+
+.mat-mdc-form-field-subscript-wrapper,
+.mat-mdc-form-field-hint-wrapper,
+.mat-mdc-form-field-error-wrapper {
+  color: var(--text-secondary);
+}
+
+.mat-mdc-radio-button {
+  --mdc-radio-selected-focus-icon-color: var(--accent-strong);
+  --mdc-radio-selected-hover-icon-color: var(--accent-strong);
+  --mdc-radio-selected-icon-color: var(--accent-strong);
+  --mdc-radio-selected-pressed-icon-color: var(--accent-strong);
+  --mdc-radio-unselected-icon-color: var(--text-muted);
+  --mat-radio-label-text-color: var(--text-primary);
+}
+
+.mat-mdc-button-base {
+  letter-spacing: 0.01em;
+}
+
+.mat-mdc-raised-button.mat-primary,
+.mat-mdc-unelevated-button.mat-primary {
+  --mdc-filled-button-container-color: var(--accent-strong);
+  --mdc-filled-button-label-text-color: var(--mat-sys-on-primary);
+  box-shadow: 0 16px 30px color-mix(in srgb, var(--accent-strong) 24%, transparent);
+}
+
+.mat-mdc-outlined-button {
+  --mdc-outlined-button-outline-color: var(--chip-border);
+  --mdc-outlined-button-label-text-color: var(--text-primary);
+}
+
+.mat-expansion-panel {
+  background: var(--surface-bg);
+  color: var(--text-primary);
+}
+
+.mat-expansion-panel-header-description,
+.mat-expansion-panel-header-title {
+  color: inherit;
+}
+
+.mat-mdc-slide-toggle {
+  --mdc-switch-selected-focus-state-layer-color: var(--accent-strong);
+  --mdc-switch-selected-hover-state-layer-color: var(--accent-strong);
+  --mdc-switch-selected-pressed-state-layer-color: var(--accent-strong);
+  --mdc-switch-selected-focus-handle-color: var(--accent-bright);
+  --mdc-switch-selected-hover-handle-color: var(--accent-bright);
+  --mdc-switch-selected-pressed-handle-color: var(--accent-bright);
+  --mdc-switch-selected-handle-color: var(--accent-bright);
+  --mdc-switch-selected-track-color: color-mix(in srgb, var(--accent-strong) 45%, transparent);
+  --mdc-switch-unselected-handle-color: #f5fff9;
+  --mdc-switch-unselected-track-color: rgba(255, 255, 255, 0.18);
+}

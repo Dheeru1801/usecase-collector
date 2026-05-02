@@ -1,0 +1,10 @@
+[
+  {
+    "uid": "12345",
+    "createdAt": "2026-05-01T19:13:49.735Z",
+    "passwordHash": "d1410bdac3a2f9d0e3252f5a6194893e4f59f6344009603c9f15378d97a6e12efac9074688d2b00d7a013b557464ec6f1f88ad593066f81e422ff5eb94a1ba93",
+    "passwordSalt": "88921a649b52521ed4e29b643b77bb59",
+    "updatedAt": "2026-05-01T19:34:44.145Z",
+    "lastLoginAt": "2026-05-01T19:34:44.145Z"
+  }
+]

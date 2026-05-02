@@ -1,0 +1,103 @@
+<section class="dashboard-page">
+  <div class="dashboard-shell">
+    <mat-card class="dashboard-hero">
+      <mat-card-content>
+        <div class="hero-copy">
+          <div>
+            <p class="eyebrow">Submission Dashboard</p>
+            <h1>Your previous AI use case submissions</h1>
+            <p class="hero-description">
+              Review what you have already submitted, expand any banner to inspect the details, and start a new idea when ready.
+            </p>
+            <div class="hero-tags">
+              <span>Submission history</span>
+              <span>Expandable detail view</span>
+              <span>One-click resubmission path</span>
+            </div>
+          </div>
+
+          <div class="hero-summary">
+            <span class="summary-label">Logged in as</span>
+            <strong>{{ currentUid }}</strong>
+            <span class="summary-value">{{ ideas.length }} submission{{ ideas.length === 1 ? '' : 's' }}</span>
+          </div>
+        </div>
+
+        <button mat-flat-button color="primary" routerLink="/submit" class="new-idea-button">
+          Fill Next Form
+        </button>
+      </mat-card-content>
+    </mat-card>
+
+    @if (isLoading) {
+      <div class="loading-state">
+        <mat-spinner diameter="44"></mat-spinner>
+      </div>
+    } @else if (ideas.length === 0) {
+      <mat-card class="empty-state">
+        <mat-card-content>
+          <h2>No submissions yet</h2>
+          <p>Your submitted ideas will appear here after your first successful form submission.</p>
+          <button mat-stroked-button color="primary" (click)="goToNewSubmission()">Create First Submission</button>
+        </mat-card-content>
+      </mat-card>
+    } @else {
+      <div class="submission-list">
+        @for (idea of ideas; track idea.id) {
+          <mat-expansion-panel class="idea-banner">
+            <mat-expansion-panel-header>
+              <mat-panel-title>
+                <div class="banner-title-block">
+                  <span class="banner-date">{{ idea.createdAt | date: 'mediumDate' }}</span>
+                  <strong>{{ idea.description }}</strong>
+                </div>
+              </mat-panel-title>
+              <mat-panel-description>
+                <span class="status-pill">{{ idea.status }}</span>
+              </mat-panel-description>
+            </mat-expansion-panel-header>
+
+            <div class="idea-details">
+              <div class="detail-grid">
+                <div>
+                  <span class="detail-label">Name</span>
+                  <strong>{{ idea.name }}</strong>
+                </div>
+                <div>
+                  <span class="detail-label">Tribe / Role</span>
+                  <strong>{{ idea.tribe }} - {{ idea.role }}</strong>
+                </div>
+                <div>
+                  <span class="detail-label">Frequency</span>
+                  <strong>{{ idea.frequency }}</strong>
+                </div>
+                <div>
+                  <span class="detail-label">Workaround</span>
+                  <strong>{{ idea.workaround }}</strong>
+                </div>
+                <div>
+                  <span class="detail-label">Time Spent</span>
+                  <strong>{{ idea.timeSpent ?? 'Not provided' }}</strong>
+                </div>
+                <div>
+                  <span class="detail-label">Submitted At</span>
+                  <strong>{{ idea.createdAt | date: 'medium' }}</strong>
+                </div>
+              </div>
+
+              <div class="detail-block">
+                <span class="detail-label">Problem Description</span>
+                <p>{{ idea.description }}</p>
+              </div>
+
+              <div class="detail-block">
+                <span class="detail-label">Suggestions</span>
+                <p>{{ idea.suggestion || 'No additional suggestions were provided.' }}</p>
+              </div>
+            </div>
+          </mat-expansion-panel>
+        }
+      </div>
+    }
+  </div>
+</section>

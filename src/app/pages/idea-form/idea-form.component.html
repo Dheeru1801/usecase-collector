@@ -1,0 +1,201 @@
+<section class="idea-form-page">
+  <mat-card class="idea-form-card">
+    <mat-card-content>
+      <div class="hero-copy">
+        <p class="eyebrow">Internal Innovation Intake</p>
+        <h1>Submit an AI use case idea</h1>
+        <p class="hero-description">
+          Capture the operational problem, current workaround, and the context our review team
+          needs to assess business value quickly.
+        </p>
+        <p class="session-note">You are signed in as <strong>{{ ideaForm.controls.uid.getRawValue() }}</strong>.</p>
+        <div class="hero-tags">
+          <span>Structured intake</span>
+          <span>Admin-ready metadata</span>
+          <span>Dashboard connected</span>
+        </div>
+      </div>
+
+      <form [formGroup]="ideaForm" (ngSubmit)="onSubmit()" class="idea-form">
+        <section class="form-section">
+          <div class="section-heading">
+            <h2>Personal Info</h2>
+            <p>Identify the submitter so follow-up discussions can move without delay.</p>
+          </div>
+
+          <div class="form-grid">
+            <mat-form-field appearance="outline">
+              <mat-label>UID</mat-label>
+              <input matInput formControlName="uid" placeholder="Logged-in UID" />
+              <mat-hint>UID is locked to the active logged-in user.</mat-hint>
+              @if (isControlInvalid('uid')) {
+                <mat-error>{{ getControlError('uid') }}</mat-error>
+              }
+            </mat-form-field>
+
+            <mat-form-field appearance="outline">
+              <mat-label>Name</mat-label>
+              <input matInput formControlName="name" placeholder="Enter your full name" />
+              @if (isControlInvalid('name')) {
+                <mat-error>{{ getControlError('name') }}</mat-error>
+              }
+            </mat-form-field>
+          </div>
+        </section>
+
+        <mat-divider></mat-divider>
+
+        <section class="form-section">
+          <div class="section-heading">
+            <h2>Organization Info</h2>
+            <p>Tag the idea to the right business segment and role context.</p>
+          </div>
+
+          <div class="form-grid">
+            <mat-form-field appearance="outline">
+              <mat-label>Tribe/Squad</mat-label>
+              <mat-select formControlName="tribe">
+                @for (option of tribeOptions; track option.value) {
+                  <mat-option [value]="option.value">{{ option.label }}</mat-option>
+                }
+              </mat-select>
+              @if (isControlInvalid('tribe')) {
+                <mat-error>{{ getControlError('tribe') }}</mat-error>
+              }
+            </mat-form-field>
+
+            <mat-form-field appearance="outline">
+              <mat-label>Role</mat-label>
+              <mat-select formControlName="role">
+                @for (option of roleOptions; track option.value) {
+                  <mat-option [value]="option.value">{{ option.label }}</mat-option>
+                }
+              </mat-select>
+              @if (isControlInvalid('role')) {
+                <mat-error>{{ getControlError('role') }}</mat-error>
+              }
+            </mat-form-field>
+          </div>
+        </section>
+
+        <mat-divider></mat-divider>
+
+        <section class="form-section">
+          <div class="section-heading">
+            <h2>Problem Details</h2>
+            <p>Explain the issue clearly enough for future triage, automation review, and sizing.</p>
+          </div>
+
+          <div class="form-stack">
+            <mat-form-field appearance="outline">
+              <mat-label>Problem Description</mat-label>
+              <textarea
+                matInput
+                formControlName="description"
+                rows="6"
+                placeholder="Describe the problem, the impacted workflow, and what makes it valuable to solve."
+              ></textarea>
+              <mat-hint>Maximum {{ maxDescriptionWords }} words</mat-hint>
+              <mat-hint align="end">{{ descriptionWordCount }} / {{ maxDescriptionWords }} words</mat-hint>
+              @if (isControlInvalid('description')) {
+                <mat-error>{{ getControlError('description') }}</mat-error>
+              }
+            </mat-form-field>
+
+            <div class="radio-grid">
+              <div class="radio-panel">
+                <label class="radio-label">Frequency</label>
+                <mat-radio-group formControlName="frequency" class="radio-group">
+                  @for (option of frequencyOptions; track option.value) {
+                    <mat-radio-button [value]="option.value">{{ option.label }}</mat-radio-button>
+                  }
+                </mat-radio-group>
+                @if (isControlInvalid('frequency')) {
+                  <p class="radio-error">{{ getControlError('frequency') }}</p>
+                }
+              </div>
+
+              <div class="radio-panel">
+                <label class="radio-label">Workaround Available</label>
+                <mat-radio-group formControlName="workaround" class="radio-group">
+                  @for (option of workaroundOptions; track option.value) {
+                    <mat-radio-button [value]="option.value">{{ option.label }}</mat-radio-button>
+                  }
+                </mat-radio-group>
+                @if (isControlInvalid('workaround')) {
+                  <p class="radio-error">{{ getControlError('workaround') }}</p>
+                }
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <mat-divider></mat-divider>
+
+        <section class="form-section">
+          <div class="section-heading">
+            <h2>Additional Info</h2>
+            <p>Capture the current effort and any ideas that may accelerate review.</p>
+          </div>
+
+          <div class="form-stack">
+            @if (showTimeSpentField) {
+              <mat-form-field appearance="outline" class="time-spent-field">
+                <mat-label>Time Spent on Workaround (hours)</mat-label>
+                <input
+                  matInput
+                  type="number"
+                  min="0"
+                  formControlName="timeSpent"
+                  placeholder="Enter estimated hours"
+                />
+                @if (isControlInvalid('timeSpent')) {
+                  <mat-error>{{ getControlError('timeSpent') }}</mat-error>
+                }
+              </mat-form-field>
+            }
+
+            <mat-form-field appearance="outline">
+              <mat-label>Suggestions</mat-label>
+              <textarea
+                matInput
+                formControlName="suggestion"
+                rows="4"
+                placeholder="Share any early thoughts, automation ideas, or dependencies."
+              ></textarea>
+              @if (isControlInvalid('suggestion')) {
+                <mat-error>{{ getControlError('suggestion') }}</mat-error>
+              }
+            </mat-form-field>
+          </div>
+        </section>
+
+        <div class="form-footer">
+          <p class="footer-note">
+            Submissions are stored with an initial <strong>Draft</strong> status for admin review.
+          </p>
+
+          <div class="footer-actions">
+            <button mat-stroked-button type="button" routerLink="/dashboard" class="secondary-button">
+              View Previous Forms
+            </button>
+
+            <button
+              mat-flat-button
+              color="primary"
+              type="submit"
+              class="submit-button"
+              [disabled]="ideaForm.invalid || isSubmitting"
+            >
+              @if (isSubmitting) {
+                <mat-spinner diameter="20"></mat-spinner>
+              } @else {
+                <span>Submit Idea</span>
+              }
+            </button>
+          </div>
+        </div>
+      </form>
+    </mat-card-content>
+  </mat-card>
+</section>

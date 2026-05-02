@@ -1,0 +1,29 @@
+<mat-toolbar color="primary">
+  <div class="toolbar-content">
+    <div class="brand-block">
+      <span class="brand-kicker">Internal Product Suite</span>
+      <div>
+        <span class="product-title">AI Usecase Submission Portal</span>
+        <span class="product-subtitle">A secure workspace for idea intake, tracking, and review readiness</span>
+      </div>
+    </div>
+
+    <div class="toolbar-actions">
+      <div class="theme-switch">
+        <span class="theme-label">{{ themeService.isDarkTheme() ? 'Dark' : 'Light' }} mode</span>
+        <mat-slide-toggle
+          [checked]="!themeService.isDarkTheme()"
+          (change)="toggleTheme()"
+          aria-label="Toggle theme"
+        ></mat-slide-toggle>
+      </div>
+
+      @if (authService.isAuthenticated()) {
+        <span class="user-pill">{{ authService.currentUser()?.uid }}</span>
+        <a mat-button routerLink="/submit">New Submission</a>
+        <a mat-button routerLink="/dashboard">Dashboard</a>
+        <button mat-stroked-button type="button" class="logout-button" (click)="logout()">Logout</button>
+      }
+    </div>
+  </div>
+</mat-toolbar>
